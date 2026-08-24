@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حالة الجو | Skyline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- خلفية سماء متحركة -->
+  <div class="sky-backdrop" id="skyBackdrop">
+    <div class="sun-orb" id="sunOrb"></div>
+    <div class="cloud cloud-a"></div>
+    <div class="cloud cloud-b"></div>
+  </div>
+
+  <div class="page">
+
+    <!-- الترويسة -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◔</span>
+        <span class="brand-name" data-i18n="brandName">سكاي‌لاين</span>
+      </div>
+      <button id="langToggle" class="lang-toggle" type="button">English</button>
+    </header>
+
+    <!-- البحث -->
+    <section class="search-wrap">
+      <h1 class="page-title" data-i18n="pageTitle">شو حال الجو اليوم؟</h1>
+      <p class="page-sub" data-i18n="pageSub">اكتب اسم أي مدينة وشوف حالة الطقس فيها </p>
+
+      <form id="searchForm" class="search-form">
+        <input
+          type="text"
+          id="cityInput"
+          class="search-input"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="اسم المدينة… مثلاً عمّان"
+          autocomplete="off"
+        >
+        <button type="submit" class="search-btn" data-i18n="searchBtn">بحث</button>
+      </form>
+
+      <p id="errorMsg" class="error-msg" hidden></p>
+    </section>
+
+    <!-- حالة التحميل -->
+    <div id="loader" class="loader" hidden>
+      <span class="loader-dot"></span>
+      <span class="loader-dot"></span>
+      <span class="loader-dot"></span>
+    </div>
+
+    <!-- بطاقة الطقس الحالي -->
+    <section id="currentCard" class="current-card" hidden>
+      <div class="current-top">
+        <div class="current-place">
+          <h2 id="cityName" class="city-name">—</h2>
+          <p id="todayLabel" class="today-label" data-i18n="todayLabel">اليوم</p>
+        </div>
+        <div id="weatherIcon" class="weather-icon">☀️</div>
+      </div>
+
+      <div class="current-temp-row">
+        <span id="currentTemp" class="current-temp">--</span>
+        <span class="temp-unit">°C</span>
+      </div>
+      <p id="weatherDesc" class="weather-desc">—</p>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-label" data-i18n="feelsLike">الإحساس الحراري</span>
+          <span id="feelsLike" class="stat-value">--°</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="humidity">الرطوبة</span>
+          <span id="humidity" class="stat-value">--%</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="wind">سرعة الرياح</span>
+          <span id="wind" class="stat-value">-- كم/س</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- توقعات 5 أيام -->
+    <section id="forecastSection" class="forecast-section" hidden>
+      <h3 class="forecast-title" data-i18n="forecastTitle">توقعات الأيام القادمة</h3>
+      <div id="forecastStrip" class="forecast-strip"></div>
+    </section>
+
+    <footer class="footer">
+      <p data-i18n="footerText">بيانات الطقس من Open‑Meteo · مشروع مادة برمجة وتصميم مواقع إلكترونية</p>
+    </footer>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

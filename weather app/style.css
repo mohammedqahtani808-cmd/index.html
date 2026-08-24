@@ -1,0 +1,313 @@
+/* ===== Skyline Weather — External Stylesheet ===== */
+
+:root {
+  --sky-deep: #1B2A4A;
+  --sky-horizon: #3E6B96;
+  --cloud-white: #F5F7FA;
+  --sun-amber: #F2A65A;
+  --slate-text: #2E3440;
+  --mist-gray: #AEB8C4;
+
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-lg: 22px;
+  --radius-md: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--slate-text);
+  overflow-x: hidden;
+}
+
+/* ---------- خلفية السماء الموحية بالحركة (العنصر المُوقّع) ---------- */
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky-horizon) 100%);
+  overflow: hidden;
+}
+
+.sun-orb {
+  position: absolute;
+  top: -120px;
+  inset-inline-end: 8%;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--sun-amber), rgba(242,166,90,0));
+  filter: blur(2px);
+  animation: drift 14s ease-in-out infinite;
+}
+
+.cloud {
+  position: absolute;
+  width: 220px;
+  height: 70px;
+  background: rgba(245, 247, 250, 0.12);
+  border-radius: 100px;
+  filter: blur(1px);
+}
+.cloud-a { top: 18%; inset-inline-start: -10%; animation: floatX 34s linear infinite; }
+.cloud-b { top: 42%; inset-inline-start: -20%; width: 300px; height: 90px; animation: floatX 48s linear infinite; animation-delay: -10s; }
+
+@keyframes floatX {
+  from { transform: translateX(-10%); }
+  to   { transform: translateX(140vw); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(18px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun-orb, .cloud-a, .cloud-b { animation: none; }
+}
+
+/* ---------- الحاوية العامة ---------- */
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+/* ---------- الترويسة ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cloud-white);
+}
+.brand-mark { font-size: 22px; color: var(--sun-amber); }
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.2px;
+}
+
+.lang-toggle {
+  background: rgba(245, 247, 250, 0.14);
+  color: var(--cloud-white);
+  border: 1px solid rgba(245, 247, 250, 0.35);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.lang-toggle:hover { background: rgba(245, 247, 250, 0.26); }
+.lang-toggle:focus-visible { outline: 2px solid var(--sun-amber); outline-offset: 2px; }
+
+/* ---------- قسم البحث ---------- */
+.search-wrap {
+  text-align: center;
+  padding: 56px 0 28px;
+  color: var(--cloud-white);
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 0 0 10px;
+}
+
+.page-sub {
+  color: var(--mist-gray);
+  margin: 0 0 28px;
+  font-size: 15px;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.search-input {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 15px;
+  background: rgba(245, 247, 250, 0.92);
+  color: var(--slate-text);
+}
+.search-input:focus-visible { outline: 2px solid var(--sun-amber); outline-offset: 2px; }
+
+.search-btn {
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--sun-amber);
+  color: var(--sky-deep);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.search-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.search-btn:focus-visible { outline: 2px solid var(--cloud-white); outline-offset: 2px; }
+
+.error-msg {
+  margin-top: 16px;
+  color: #FFD9C2;
+  font-size: 14px;
+}
+
+/* ---------- التحميل ---------- */
+.loader {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 30px 0;
+}
+.loader-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sun-amber);
+  animation: bounce 1s ease-in-out infinite;
+}
+.loader-dot:nth-child(2) { animation-delay: 0.15s; }
+.loader-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.6; }
+  40% { transform: translateY(-10px); opacity: 1; }
+}
+
+/* ---------- بطاقة الطقس الحالي ---------- */
+.current-card {
+  background: var(--cloud-white);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.current-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.city-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  margin: 0;
+}
+
+.today-label {
+  margin: 4px 0 0;
+  color: var(--mist-gray);
+  font-size: 13px;
+}
+
+.weather-icon { font-size: 46px; line-height: 1; }
+
+.current-temp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.current-temp {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--sky-deep);
+}
+.temp-unit {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  margin-top: 8px;
+  color: var(--mist-gray);
+}
+
+.weather-desc {
+  margin: 2px 0 22px;
+  font-size: 16px;
+  color: var(--slate-text);
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  border-top: 1px solid rgba(46, 52, 64, 0.1);
+  padding-top: 18px;
+}
+
+.stat { display: flex; flex-direction: column; gap: 4px; text-align: center; }
+.stat-label { font-size: 12px; color: var(--mist-gray); }
+.stat-value { font-family: var(--font-mono); font-weight: 700; font-size: 16px; color: var(--sky-deep); }
+
+/* ---------- شريط التوقعات ---------- */
+.forecast-section { margin-top: 26px; }
+
+.forecast-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--cloud-white);
+  margin: 0 0 12px;
+}
+
+.forecast-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.forecast-card {
+  background: rgba(245, 247, 250, 0.92);
+  border-radius: var(--radius-md);
+  padding: 16px 8px;
+  text-align: center;
+}
+
+.forecast-day {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-text);
+  margin-bottom: 6px;
+}
+.forecast-icon { font-size: 24px; margin-bottom: 6px; }
+.forecast-high { font-family: var(--font-mono); font-weight: 700; font-size: 15px; color: var(--sky-deep); }
+.forecast-low  { font-family: var(--font-mono); font-size: 13px; color: var(--mist-gray); }
+
+/* ---------- التذييل ---------- */
+.footer {
+  text-align: center;
+  margin-top: 50px;
+  color: var(--mist-gray);
+  font-size: 12px;
+}
+
+/* ---------- الاستجابة للجوال ---------- */
+@media (max-width: 560px) {
+  .search-form { flex-direction: column; }
+  .forecast-strip { grid-template-columns: repeat(3, 1fr); }
+  .current-temp { font-size: 52px; }
+}
